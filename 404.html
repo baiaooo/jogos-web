@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>não achei</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #888;
+    font: 14px system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<p id="msg">não achei esta página.</p>
+<script>
+  // Link de um build que já saiu (jogos-web/<projeto>/jogo-<commit-velho>.html):
+  // volta pra entrada do projeto, que leva ao build mais novo.
+  var partes = location.pathname.split('/').filter(Boolean);
+  if (partes.length >= 3) {
+    document.getElementById('msg').textContent = 'esse build saiu; indo pro mais novo…';
+    location.replace('/' + partes[0] + '/' + partes[1] + '/' + location.hash);
+  }
+</script>
+</body>
+</html>
