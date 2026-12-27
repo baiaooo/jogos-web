@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>carregando</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #888;
+    font: 14px system-ui, sans-serif; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<p id="msg">carregando a versão mais nova…</p>
+<script>
+  // Entrada fixa do site. O jogo exportado tem o commit no nome (jogo-<sha>.html),
+  // então esta página só pergunta qual é o mais novo, sem cache, e vai pra ele.
+  fetch('versao.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (v) { location.replace(v.arquivo + location.search + location.hash); })
+    .catch(function (e) {
+      document.getElementById('msg').textContent =
+        'não achei a versão (' + e.message + '). Recarregue a página.';
+    });
+</script>
+</body>
+</html>
